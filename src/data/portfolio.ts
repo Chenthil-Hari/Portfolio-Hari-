@@ -135,8 +135,6 @@ export interface Project {
   challenges: string
   githubUrl: string
   liveUrl?: string
-  downloadUrl?: string
-  downloadLabel?: string
   hasDemo?: boolean
   demoType?: 'traffic' | 'video' | 'preview'
   featured: boolean
@@ -166,14 +164,12 @@ export const projectsData: Project[] = [
     ],
     challenges: 'Coordinating background assistant triggers and Android permission policies without draining battery or losing service bindings.',
     githubUrl: 'https://github.com/Chenthil-Hari',
-    downloadUrl: '/downloads/jarvis.apk',
-    downloadLabel: 'Download APK (v1.0 · 6.8 MB)',
     featured: true,
     category: 'Mobile / Android',
     metrics: [
       { label: 'Platform', value: 'Android 8.0+ (API 26–35)' },
       { label: 'Package', value: 'tech.hari07.jarvis' },
-      { label: 'Build', value: 'v1.0 Debug APK (6.8 MB)' },
+      { label: 'Build', value: 'v1.0 (Android Studio)' },
     ],
   },
   {

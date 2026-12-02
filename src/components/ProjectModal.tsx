@@ -14,7 +14,6 @@ import {
   Send,
   Loader2,
   BookOpen,
-  Download,
 } from 'lucide-react'
 import type { Project } from '@/data/portfolio'
 
@@ -109,19 +108,6 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               <div className="flex items-center gap-2">
-                {project.downloadUrl && (
-                  <a
-                    href={project.downloadUrl}
-                    download
-                    className="flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono uppercase tracking-wider transition-all border bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/30"
-                    aria-label={`Download ${project.title} APK`}
-                  >
-                    <Download size={13} />
-                    <span className="hidden sm:inline">{project.downloadLabel || 'Download APK'}</span>
-                    <span className="sm:hidden">APK</span>
-                  </a>
-                )}
-
                 <button
                   onClick={() => setShowEmailDrawer(prev => !prev)}
                   className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono uppercase tracking-wider transition-all border ${
@@ -317,16 +303,6 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 Specification Author: Chenthil Hari
               </span>
               <div className="flex items-center gap-3">
-                {project.downloadUrl && (
-                  <a
-                    href={project.downloadUrl}
-                    download
-                    className="flex items-center gap-1.5 px-3 py-1 rounded bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 uppercase tracking-wider"
-                  >
-                    <Download size={13} />
-                    <span>{project.downloadLabel || 'Download APK'}</span>
-                  </a>
-                )}
                 {project.githubUrl && (
                   <a
                     href={project.githubUrl}
