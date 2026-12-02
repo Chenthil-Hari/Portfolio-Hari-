@@ -54,13 +54,26 @@ export function PortfolioProvider({
   onUpdate?: (data: any) => void
   onRefresh?: () => Promise<void>
 }) {
+  const remoteProjects: typeof staticData.projectsData =
+    Array.isArray(value?.projectsData) && value.projectsData.length > 0
+      ? value.projectsData
+      : Array.isArray(value?.projects) && value.projects.length > 0
+        ? value.projects
+        : staticData.projectsData
+
+  const jarvisStatic = staticData.projectsData.find(p => p.id === 'jarvis-android')
+  const mergedProjects =
+    jarvisStatic && !remoteProjects.some(p => p.id === 'jarvis-android')
+      ? [jarvisStatic, ...remoteProjects]
+      : remoteProjects
+
   const mergedData: PortfolioContextType = {
     personalInfo: { ...staticData.personalInfo, ...(value?.personalInfo || {}) },
     skillsData: value?.skillsData || value?.skills || staticData.skillsData,
-    projectsData: value?.projectsData || value?.projects || staticData.projectsData,
+    projectsData: mergedProjects,
     journeyData: value?.journeyData || staticData.journeyData,
     skills: value?.skills || value?.skillsData || staticData.skills,
-    projects: value?.projects || value?.projectsData || staticData.projects,
+    projects: mergedProjects,
     experiences: value?.experiences || staticData.experiences,
     education: value?.education || staticData.education,
     achievements: value?.achievements || staticData.achievements,
