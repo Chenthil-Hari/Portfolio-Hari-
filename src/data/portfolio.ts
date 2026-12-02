@@ -135,14 +135,47 @@ export interface Project {
   challenges: string
   githubUrl: string
   liveUrl?: string
+  downloadUrl?: string
+  downloadLabel?: string
   hasDemo?: boolean
   demoType?: 'traffic' | 'video' | 'preview'
   featured: boolean
-  category: 'Cybersecurity' | 'AI / Machine Learning' | 'Web Platforms' | 'Full-Stack'
+  category: 'Cybersecurity' | 'AI / Machine Learning' | 'Web Platforms' | 'Mobile / Android' | 'Full-Stack'
   metrics?: { label: string; value: string }[]
 }
 
 export const projectsData: Project[] = [
+  {
+    id: 'jarvis-android',
+    title: 'J.A.R.V.I.S. — Personal Android AI Assistant',
+    tagline: 'Custom Kotlin Android digital assistant with voice, Quick Settings tile, and system automation',
+    shortDescription: 'Personal Android AI assistant built in Android Studio with Kotlin, Material 3, voice recognition, notification reading, DND scheduling, and Firebase Cloud Messaging.',
+    description: 'A custom personal AI assistant Android application built from scratch in Android Studio for daily personal use. Registers as a native Android Default Digital Assistant (power button / corner swipe), featuring voice command execution, notification reading, Quick Settings tile integration, automated class-mode Do Not Disturb scheduling, and real-time cloud push messaging.',
+    problem: 'Off-the-shelf mobile assistants lack deep personal workflow customization—such as class-schedule Do Not Disturb automation, custom notification parsing, and private server-backed command routing.',
+    approach: 'Engineered a native Android application in Kotlin (SDK 26–35) using Material 3, OkHttp, and Kotlin Coroutines, integrating Android Assistant intents, NotificationListenerService, TileService, and Firebase Cloud Messaging.',
+    solution: 'Built a modular APK supporting hands-free voice search, system overlay controls, phone/alarm/contact actions, Quick Settings tile toggling, and background FCM event handling.',
+    friction: 'Handling strict Android 13–15 runtime permissions (Notification Listener, Overlay, DND policy access, and media/audio permissions) reliably across background services.',
+    learned: 'Mastered Android system services (TileService, NotificationListenerService, BroadcastReceivers), Kotlin coroutine concurrency, and Material 3 dark-theme UI engineering.',
+    myContribution: 'Designed and built the complete Android app in Android Studio, configured Gradle & Firebase integrations, and implemented all system services and assistant intents.',
+    technologies: ['Kotlin', 'Android Studio', 'Material 3', 'OkHttp', 'Coroutines', 'Firebase FCM'],
+    keyFeatures: [
+      'Registers as native Android Default Digital Assistant (ASSIST & VOICE_SEARCH_HANDS_FREE)',
+      'Custom Quick Settings Tile (JarvisTileService) and system overlay support',
+      'Notification reader service (NotificationListenerService) & automated Class DND receiver',
+      'Voice commands, alarm/call/contact actions, and Firebase Cloud Messaging push sync',
+    ],
+    challenges: 'Coordinating background assistant triggers and Android permission policies without draining battery or losing service bindings.',
+    githubUrl: 'https://github.com/Chenthil-Hari',
+    downloadUrl: '/downloads/jarvis.apk',
+    downloadLabel: 'Download APK (v1.0 · 6.8 MB)',
+    featured: true,
+    category: 'Mobile / Android',
+    metrics: [
+      { label: 'Platform', value: 'Android 8.0+ (API 26–35)' },
+      { label: 'Package', value: 'tech.hari07.jarvis' },
+      { label: 'Build', value: 'v1.0 Debug APK (6.8 MB)' },
+    ],
+  },
   {
     id: 'security-sim',
     title: 'SecuritySim — Cybersecurity Awareness Platform',

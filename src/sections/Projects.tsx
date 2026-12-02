@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, Github, ExternalLink } from 'lucide-react'
+import { ArrowUpRight, Github, Download } from 'lucide-react'
 import type { Project } from '@/data/portfolio'
 import { usePortfolio } from '@/context/PortfolioContext'
 import ProjectModal from '@/components/ProjectModal'
@@ -9,7 +9,7 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [filter, setFilter] = useState<string>('All')
 
-  const categories = ['All', 'Cybersecurity', 'AI / Machine Learning', 'Web Platforms']
+  const categories = ['All', 'Mobile / Android', 'Cybersecurity', 'AI / Machine Learning', 'Web Platforms']
 
   const filteredProjects =
     filter === 'All'
@@ -71,6 +71,17 @@ export default function Projects() {
                 </div>
 
                 <div className="flex items-center gap-3 flex-shrink-0">
+                  {project.downloadUrl && (
+                    <a
+                      href={project.downloadUrl}
+                      download
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 transition-colors font-medium"
+                      aria-label={`Download ${project.title} APK`}
+                    >
+                      <Download size={13} />
+                      <span>{project.downloadLabel || 'Download APK'}</span>
+                    </a>
+                  )}
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}
